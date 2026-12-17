@@ -1,0 +1,18 @@
+body{margin:0;background:#eef2f5;color:#14263a;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#14263a;color:#fff;padding:.5rem 1.5rem}
+header button{background:#ffd84d;color:#14263a;margin-left:.5rem}
+main{max-width:60rem;margin:auto;padding:1.5rem}
+.hero{font-size:1.8rem;text-align:center;font-weight:700}
+.card{background:#fff;border-radius:10px;padding:1.25rem;margin-bottom:1rem}.narrow{max-width:24rem;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-bottom:1rem}
+label{display:block;margin-bottom:.8rem}input,select{display:block;width:100%;box-sizing:border-box;padding:.6rem;font:inherit}
+.check input{display:inline;width:auto}
+button{padding:.6rem 1rem;margin:.25rem 0;font:inherit;background:#14263a;color:#fff;border:0;border-radius:6px;cursor:pointer}
+button:disabled{opacity:.5}.link{background:none;color:#14263a;text-decoration:underline}
+[role=alert]{color:#b00020}
+.ticket,.board{text-align:center;padding:1rem;border-radius:10px;background:#ffd84d}
+.ticket.done,.ticket.cancelled{background:#d5dde4}.ticket.serving{background:#9be3a8}
+.board{background:#14263a;color:#fff}.ticket strong,.board strong{font-size:5rem;line-height:1.1}
+.badge{background:#fff;color:#14263a;border-radius:9px;padding:0 .5rem;margin-right:.25rem;font-size:.85rem}.red{color:#b00020}
+ul{list-style:none;padding:0}li{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:.6rem 0;border-bottom:1px solid #c5cfd8}
+li span:first-of-type{flex:1}li input{width:auto}
