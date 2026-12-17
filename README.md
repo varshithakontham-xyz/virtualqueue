@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # VQueue (MERN)
 A virtual queue for public offices and service centres: join remotely instead of standing in line. A MERN rebuild of my earlier Next.js project.
 
@@ -37,3 +38,6 @@ Code0 tasks (fill in only what you actually did):
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
 | | | | |
+=======
+# virtualqueue
+>>>>>>> f3323b6ef65772eefdaba96ca1ef850759621f98
