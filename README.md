@@ -38,10 +38,12 @@ Screenshots are not included yet. Add customer dashboard, staff queue, and publi
 
 ## AI-Assisted Development – Code0
 
-Code0 supported repository understanding and local debugging work in this project. I used it to review its repository exploration and development workflows, and to investigate why the VQueue backend appeared to be running on port 5000 but authentication requests were reaching the wrong copy.
+Code0 supported repository understanding, local debugging, and backend test coverage in this project. I used it to review repository workflows, investigate a backend port/project-copy issue, and identify and add meaningful pure-logic test coverage.
 
 Confirmed activities:
 - **Repository understanding:** Code0 help/playbooks explained the available exploration, debugging, testing, and review workflows. No project files were changed during this lookup.
-- **Backend port and project-copy debugging:** Code0 helped identify multiple local VQueue copies and an older backend process using port 5000. I independently inspected the Node processes, stopped the old backend, and started the correct server from `C:\Projects\vqueue-v2\server`; the correct backend was then available for further testing.
+- **Backend port and project-copy debugging:** Code0 helped identify multiple local VQueue copies and an older backend process using port 5000. I independently inspected the Node processes, stopped the old backend, and started the correct server from `C:\Projects\vqueue-v2\backend`; the correct backend was then available for further testing.
+- **Backend test-coverage analysis and implementation:** Code0 helped inspect the backend test setup and rules, then added 12 pure-logic tests in `backend/tests/joinLogic.test.js` without changing application code or frontend files.
+- **Backend test-suite verification:** I independently reran `npm test` from `C:\Projects\vqueue-v2\backend`; the Node test runner reported 16 passed, 0 failed, and 0 skipped.
 
 See [CODE0_DEVELOPMENT_LOG.md](CODE0_DEVELOPMENT_LOG.md) for the complete development log.
