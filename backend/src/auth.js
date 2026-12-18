@@ -8,6 +8,7 @@ export const sign = (user) => ({
 
 export const requireRole = (role) => (req, res, next) => {
   try {
+    if (!process.env.JWT_SECRET) throw new Error('Authentication is not configured.');
     req.user = jwt.verify(req.get('authorization')?.split(' ')[1], process.env.JWT_SECRET);
   } catch {
     throw fail(401, 'Please log in again.');

@@ -18,14 +18,14 @@ function App() {
   const Home = auth?.user.role === 'admin' ? Admin : Dashboard;
   return (
     <>
-      <header>
+      {!board && <header>
         <h1>VQueue</h1>
         <nav>
           <button onClick={() => setBoard(!board)}>{board ? 'Back' : 'Display board'}</button>
           {auth && <button onClick={logout}>Log out {auth.user.name}</button>}
         </nav>
-      </header>
-      <main>
+      </header>}
+      <main className={board ? 'board-main' : ''}>
         {board ? <Display services={services} /> : auth ? <Home services={services} /> : <>
           <p className="hero">Skip the waiting line. Get your token online and arrive when it’s your turn.</p>
           <Auth onLogin={login} />

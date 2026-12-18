@@ -1,43 +1,47 @@
-<<<<<<< HEAD
-# VQueue (MERN)
-A virtual queue for public offices and service centres: join remotely instead of standing in line. A MERN rebuild of my earlier Next.js project.
+﻿# VQueue — Smart Queue Management System
+
+VQueue lets customers join a service queue remotely, monitor their token, and arrive when staff calls them. Staff manage the live queue, and a public board shows token numbers without customer details.
 
 ## Features
-- Register and log in (bcrypt password hashing, JWT)
-- Join queues, track position and estimated time, cancel
-- Priority tokens with a payment UTR for staff to check
-- Staff: call next, set appointment times, today and 7-day reports
-- Public display board
-
-## Tech stack
-MongoDB (Mongoose 9), Express 5, React 18 (Vite), Node.js 20.19+
+- Customer registration and login with bcrypt password hashing and JWT roles.
+- Service queue summaries, remote token joining, duplicate active-token prevention, position and estimated wait, and cancellation.
+- Live token progress and approximate arrival guidance with a configurable travel buffer (`VQUEUE_TRAVEL_BUFFER_MINUTES`, default 15).
+- Staff queue history, next-token calling, completion and skip actions, appointment scheduling, and usage reports.
+- Today’s analytics use recorded queue entries and staff serving/completion timestamps.
+- Public display with current and upcoming tokens; the display refreshes every five seconds.
+- Priority requests can include a UTR for staff review. A UTR is not payment verification.
 
 ## Architecture
-React -> Express routes (`server/src/routes`) -> Mongoose -> MongoDB
+React 18 with Vite calls an Express 5 API. Express routes use Mongoose 9 models and MongoDB. The API is in `backend/src`; the interface is in `frontend/src`.
 
 ## Setup and run
-1. `cd server && npm install`, copy `.env.example` to `.env` and fill it in, then `npm run dev`
-2. In a second terminal: `cd client && npm install && npm run dev`
-3. Open http://localhost:5173. Staff log in with ADMIN_EMAIL and ADMIN_PASSWORD.
+Requirements: Node.js 20.19+ and MongoDB.
+
+1. In `backend`, install dependencies and copy `.env.example` to `.env`.
+2. Set `MONGO_URI`, a long random `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `backend/.env`.
+3. Start the API: `cd backend; npm install; npm run dev`
+4. In another terminal, start the frontend: `cd frontend; npm install; npm run dev`
+5. Open http://localhost:5173. The configured admin account is created on first startup when it does not already exist.
 
 ## Testing
-`cd server && npm test` covers validation and time logic. Also test the screens by hand.
+Run backend validation and queue-rule tests with `cd backend; npm test`. Run a production frontend build with `cd frontend; npm run build`.
 
 ## Known limitations
-- UTR is not verified with any payment provider
-- Login token is kept in localStorage
-- No email or SMS notifications, no rate limiting
-- Polling, not WebSockets
-- Changing ADMIN_PASSWORD does not update an existing admin
+- Services and their open/capacity settings are currently defined in code, not editable in the staff screen.
+- Priority eligibility relies on staff reviewing a submitted UTR; there is no payment provider integration.
+- Updates use five-second polling, with no push notifications, email, or SMS.
+- JWTs are stored in browser localStorage; use HTTPS and protect the browser session in production.
+- There is no API rate limiting.
 
 ## Screenshots
-Add customer form, ticket and staff view here.
+Screenshots are not included yet. Add customer dashboard, staff queue, and public display screenshots here when available.
 
-## AI development experience
-Code0 tasks (fill in only what you actually did):
-| Task | How Code0 helped | What I verified | Outcome |
-|---|---|---|---|
-| | | | |
-=======
-# virtualqueue
->>>>>>> f3323b6ef65772eefdaba96ca1ef850759621f98
+## AI-Assisted Development – Code0
+
+Code0 supported repository understanding and local debugging work in this project. I used it to review its repository exploration and development workflows, and to investigate why the VQueue backend appeared to be running on port 5000 but authentication requests were reaching the wrong copy.
+
+Confirmed activities:
+- **Repository understanding:** Code0 help/playbooks explained the available exploration, debugging, testing, and review workflows. No project files were changed during this lookup.
+- **Backend port and project-copy debugging:** Code0 helped identify multiple local VQueue copies and an older backend process using port 5000. I independently inspected the Node processes, stopped the old backend, and started the correct server from `C:\Projects\vqueue-v2\server`; the correct backend was then available for further testing.
+
+See [CODE0_DEVELOPMENT_LOG.md](CODE0_DEVELOPMENT_LOG.md) for the complete development log.
